@@ -3,7 +3,7 @@ import Nav from "./components/Nav"
 import Hero from "./components/Hero"
 import How from "./components/How"
 import Why from "./components/Why"
-import Gallary from "./components/gallary"
+import Gallary from "./components/Gallary"
 
 function App() {
 

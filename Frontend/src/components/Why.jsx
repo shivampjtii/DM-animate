@@ -15,7 +15,7 @@ const Why = () => {
 
         gsap.to(".our",{
             transform: "translateX(-120%)",
-            duration: 5,
+            duration: 10,
             scrollTrigger:{
                 trigger:".why",
                 start: "top 0%",

@@ -1,9 +1,23 @@
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
-import React from 'react'
+import React, { useRef, useState } from 'react'
+
 
 
 const Gallary = () => {
+
+    const [img, setImg] = useState(null);
+
+    const boxRef = useRef();
+
+    const handleMove = (e) => {
+        gsap.to(boxRef.current, {
+            x: e.clientX,
+            y: e.clientY,
+            duration: 0.3,
+        });
+    };
+
 
     useGSAP(()=>{
         gsap.from(".gp",{
@@ -14,7 +28,7 @@ const Gallary = () => {
                 trigger: ".gallary",
                 start: "top 60%",
                 end: "top 0%",
-                markers: true,
+                // markers: true,
                 scrub: true
             }
         })
@@ -22,21 +36,21 @@ const Gallary = () => {
 
   return (
     <div className="gallary">
-        <h2 className='gh2'>
+        <h2 onMouseEnter={() => setImg(boxRef.current)} onMouseMove={handleMove} className='gh2'>
             <p className='gp'>Email Marketing</p>
-            {/* <img className='gimg' src="em.jpg" alt="" /> */}
+            <img ref={boxRef} className='gimg' src="em.jpg" alt="" />
         </h2>
-        <h2 className='gh2'>
+        <h2 onMouseMove={handleMove} className='gh2'>
             <p className='gp'>SEO Marketing</p>
-            {/* <img className='gimg' src="seo.jpg" alt="" /> */}
+            <img ref={boxRef} className='gimg' src="seo.jpg" alt="" />
         </h2>
-        <h2 className='gh2'>
+        <h2 onMouseMove={handleMove} className='gh2'>
             <p className='gp'>Content Marketing</p>
-            {/* <img className='gimg' src="cm.jpg" alt="" /> */}
+            <img ref={boxRef} className='gimg' src="cm.jpg" alt="" />
         </h2>
-        <h2 className='gh2'>
+        <h2 onMouseMove={handleMove} className='gh2'>
             <p className='gp'>Social Media Marketing</p>
-            {/* <img className='gimg' src="smm.jpg" alt="" /> */}
+            <img ref={boxRef} className='gimg' src="smm.jpg" alt="" />
         </h2>
     </div>
   )

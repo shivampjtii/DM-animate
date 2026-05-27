@@ -119,6 +119,7 @@ main{
         border-bottom: 2px solid gray;
         padding-inline: 5rem;
         padding-block: 1rem;
+        position: relative;
 
         p{
             font-size: 7rem;
@@ -126,7 +127,9 @@ main{
         }
 
         img{
-            display: none;
+            position: absolute;
+            height: 20rem;
+            top: 0;
         }
     }
 }
